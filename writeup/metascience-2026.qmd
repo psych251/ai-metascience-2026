@@ -35,7 +35,8 @@ set.seed(251)
 ::: {.callout-important icon=false}
 ## Status: registered November 28, 2026
 
-The class-level preregistration was registered on OSF on November 28, 2026 *[link to add]*, while
+The class-level preregistration was registered on OSF on November 28, 2026
+(<https://osf.io/4hx8e>; frozen copy of the text in `prereg/registration-2026-11-28.md`), while
 Phase 2 data collection was under way (see [Existing data](#existing-data)). Its text was drafted
 from this plan and then edited by MCF and the TAs, with comments from students. **Where this
 document and the registration differ, the registration governs.** This document holds the analysis
