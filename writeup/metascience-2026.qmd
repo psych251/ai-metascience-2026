@@ -33,19 +33,21 @@ set.seed(251)
 ```
 
 ::: {.callout-important icon=false}
-## Status: draft plan, not registered
+## Status: registered November 28, 2026
 
-Target: register on OSF by **Friday November 13, 2026**, before the first Phase 2 launch (student
-extension preregistrations are due Sunday November 15; launch on approval the week of November
-16). Items marked **[D*n*]** are decisions, collected in [Decision points](#decision-points); those
-settled on November 2 are marked as decided there.
+The class-level preregistration was registered on OSF on November 28, 2026 *[link to add]*, while
+Phase 2 data collection was under way (see [Existing data](#existing-data)). Its text was drafted
+from this plan and then edited by MCF and the TAs, with comments from students. **Where this
+document and the registration differ, the registration governs.** This document holds the analysis
+code and the details the registration summarizes; it was reconciled with the registration on
+November 28. Remaining decisions are in [Decisions](#decision-points).
 :::
 
 # AI use statement
 
 | Tool and model | What it was used for | How the output was checked |
 |---|---|---|
-| Claude Code | First draft of this planning document's structure, text and analysis code, including the sensitivity simulation; read Boyce et al. (2024) and the `langcog/251-rescue-projects` code to match its definitions; revised after staff discussion on November 2 and TA comments on November 10 | *To be completed: MCF review of every section and of the simulation* |
+| Claude Code | First draft of this planning document's structure, text and analysis code, including the sensitivity simulation; read Boyce et al. (2024) and the `langcog/251-rescue-projects` code to match its definitions; revised after staff discussion on November 2 and TA comments on November 10; drafted the first version of the registration text, which MCF and the TAs then edited extensively; reconciled this document with the registration on November 28 | *To be completed: MCF review of every section and of the simulation* |
 
 # Overview
 
@@ -56,23 +58,28 @@ instructions and checks, analysis), with everything else held constant. Students
 metascience project receive additional participant budget, have their projects analysed here, and
 are authors on the resulting paper.
 
+We're generally interested in whether iteration with AI guidance (and class support) can increase
+effect sizes in a second "re-" replication study relative to an initial attempt. This is a question
+of interest because often students will do a replication and be faced with the question of whether
+to abandon or build on the results of the initial replication (Boyce et al., 2024); perhaps they
+should use new tools to iterate and seek a more precise estimate of the effect. *(From the
+registration.)*
+
 A Phase 2 is informally a "rescue" when Phase 1 failed and an "upgrade" when it succeeded. **We
-treat these as one category and never compare them**: the changes come from the same menu, and any
-contrast between them is confounded with regression to the mean, because projects are sorted into
-the two groups by their Phase 1 result (see [Sensitivity analysis](#sensitivity)).
+treat these as one group and do not compare them**: there are too few projects to divide them, and
+because projects are sorted into the two groups by their Phase 1 result, they would differ by
+regression to the mean even if Phase 2 changed nothing (see [Sensitivity analysis](#sensitivity)).
 
 We ask whether these extensions change what a replication finds.
 
-- **RQ1, replication success.** Across all projects, is Phase 2 judged a successful replication of
-  the original more often than Phase 1?
-- **RQ2, effect size.** Across all projects, does the Phase 2 estimate, expressed as a ratio to the
-  original effect, differ from the Phase 1 estimate? This is a question about estimation, not about
-  saving effects. Better measurement can raise a standardized effect by reducing measurement error,
-  but if the true effect is small, a precise Phase 2 that finds a small effect is a good outcome.
-- **RQ3, precision.** Across all projects, how much smaller is the Phase 2 standard error than
-  Phase 1's, beyond what the change in sample size alone predicts?
-- Only RQ1 uses the language of replication "success", which means agreement with the original
-  finding, as in Boyce et al. (2023, 2024).
+- **RQ1, replication success.** How often is Phase 2 judged a successful replication of the
+  original study, compared with Phase 1? We predict a higher replication rate in Phase 2, but this
+  prediction is not tested statistically because of the small number of projects.
+- **RQ2, effect size.** We predict that the Phase 2 effect, expressed as a proportion of the
+  original effect, will be larger than the Phase 1 effect, because better measurement reduces the
+  noise that shrinks standardized effects.
+- **RQ3, precision.** We expect Phase 2 estimates to be more precise than Phase 1 estimates by more
+  than the change in sample size alone would produce, and we estimate by how much.
 - **Context.** How do the 2026 results compare with the 17 rescues in Boyce et al. (2024)? This is
   descriptive only (see [Comparison with Boyce et al. (2024)](#comparison-boyce)).
 
@@ -106,23 +113,32 @@ What is different in 2026:
   ordinary course projects and are not analysed.
 - **Track 2 (scientific extension) projects are excluded entirely**, whether or not the student
   opted in.
-- **Project-level exclusions [D1].** A project is excluded if Phase 2 was not run, or if the key
+- **Project-level exclusions.** A project is excluded if Phase 2 was not run, or if the key
   statistic cannot be computed for the original, Phase 1 or Phase 2. Every excluded project is
   listed with its reason.
 - **Expected number.** About 20 students are enrolled; we expect most to opt in, so *k* ≈ 15–20.
   The sensitivity analysis below covers *k* = 10–30.
 
+## Existing data {#existing-data}
+
+- **Phase 1** data for all projects were collected, and seen by students and staff, before the
+  registration. Staff rated Phase 1 at the midterm presentations (November 4 and 6), before any
+  Phase 2 data were collected.
+- **Phase 2** data collection was under way when the plan was registered on November 28: students
+  began collecting Phase 2 data the week of November 16, under their own preregistrations, and some
+  had finished. Students had seen their own Phase 2 results, but no Phase 2 data had been extracted
+  or analysed for this project, and no Phase 2 ratings had been made.
+- This plan was public on GitHub before Phase 2 began (versions of November 2 and November 10,
+  2026); the registration revises it, and the revisions were made while Phase 2 data were being
+  collected. Comparing those versions with the registration shows every change.
+
 ## Selection on the Phase 1 result
 
-The pooled comparison of Phase 2 with Phase 1 is unbiased only if *which projects are included*
-does not depend on how Phase 1 came out (see [RQ2](#rq2)). Two features of the course can violate
-this, and we record what is needed to check and correct for them:
-
-- **Track 2 requires a successful replication**, so excluding Track 2 removes some projects with high
-  Phase 1 estimates. We report how many Track 2 projects there were and their Phase 1 scores.
-- **Opting in may happen after a student has seen their Phase 1 result.** We record the date each
-  student opted in, and whether it was before or after their Phase 1 data were in.
-- Projects excluded under D1 are reported with their Phase 1 scores.
+Phase 1 results do not decide which projects are included, but they could affect inclusion in two
+ways: a student might decide whether to opt in after seeing their Phase 1 result, and Track 2,
+which is excluded here, requires a successful Phase 1. Either would make inclusion depend on the
+Phase 1 result, which the pooled comparison assumes it does not (see [RQ2](#rq2)). The registration
+does not include a correction for this; we describe it as a limitation.
 
 ## Timeline
 
@@ -130,13 +146,14 @@ this, and we record what is needed to check and correct for them:
 |---|---|---|
 | Nov 2 | Phase 1 data due | |
 | Nov 4, 6 | Midterm presentations (Phase 1 results) | Staff rate Phase 1 |
-| Nov 8 | M4: replication report + extension proposal | Phase 1 rated from the report for any project without data at the midterm; Changes table |
-| **Nov 13** | **This document registered on OSF** | Before any Phase 2 launch |
+| Nov 8 | M4: replication report + extension proposal | Changes table |
 | Nov 15 | M5: student extension preregistrations | |
-| week of Nov 16 | Phase 2 data collection | |
+| from Nov 16 | Phase 2 data collection | |
+| **Nov 28** | **Class-level plan registered on OSF** | Phase 2 collection under way |
 | Nov 30 | Lecture: first look at class metascience results | Descriptive only; extraction not final |
 | Dec 2, 4 | Final presentations | Staff rate Phase 2 |
 | Dec 10 | Final reports | Effect extraction begins from committed data |
+| Dec 14 | Stopping rule | Projects with Phase 2 data by this date are included |
 
 # Measures
 
@@ -145,25 +162,22 @@ this, and we record what is needed to check and correct for them:
 - Scale and procedure from Boyce et al. (2024): each phase is rated on 0 / .25 / .5 / .75 / 1 for
   how well it replicates the original on the key result, considering direction, magnitude and
   significance together rather than any single cutoff. **Success = ≥ .75** ("mostly" or "fully").
-- **Rubric and calibration.** Raters use the written anchors for each scale point from Boyce et al.
-  (2023) *[to add: anchor text from V. Boyce]*, with one worked example per level drawn from past
-  class projects. Before rating Phase 1, all four raters independently rate 2–3 past projects from
-  the Boyce et al. (2023) sample and compare their ratings with the published scores.
+- **Rubric.** Raters use the rubric from Boyce et al. (2023) *[to add: anchor text from V. Boyce]*.
 - **Raters.** All four course staff (MCF and the three TAs) rate every project independently. A
   project's score for a phase is the mean of the four ratings. We report inter-rater agreement
   (intraclass correlation, and the Spearman correlation of each pair as in Boyce et al., 2024) and
   list projects where ratings span more than .25.
-- **When, and from what.** Phase 1 is rated during the midterm presentations (November 4 and 6),
-  from the slides, which show the original and the replication side by side. A project without
-  Phase 1 data by then is rated from its report as soon as the data are in, and always before any
-  Phase 2 data exist. Phase 2 is rated during the final presentations, or from the final report if
-  the data were not in by then. Ratings are entered independently, before any discussion of the
-  project among the raters.
+- **When.** Phase 1 was rated at the midterm presentations (November 4 and 6), from the slides,
+  which show the original and the replication side by side. Phase 2 is rated at the final
+  presentations (December 2 and 4). Ratings are entered independently, before any discussion of
+  the project among the raters.
 - Student self-ratings (if collected) are reported separately and are not an outcome.
 
 ## Key effect and its extraction
 
-- **Key effect.** The single key analysis of interest in the student's Phase 1 preregistration.
+- **Key effect.** Each project has a single key effect, identified by the student and endorsed by
+  course staff, corresponding to a single statistical result: the key analysis of interest in the
+  student's Phase 1 preregistration.
   Phase 2 uses the same key analysis unless the Changes table lists an Analysis change; in that case
   the effect is computed both ways where possible, and the preregistered Phase 1 version is primary.
 - **Extraction by re-running the student's pipeline.** For Phase 1 and Phase 2 we re-run the
@@ -174,7 +188,11 @@ this, and we record what is needed to check and correct for them:
   computational reproducibility check of the class reports (see agent reproducibility audits,
   below).
 - **Original effect.** From the original paper, as coded by the student in the report's
-  `original-study` chunk, checked by a second person.
+  `original-study` chunk, checked by a second person. Where the original data are available, we
+  attempt to reproduce the original key effect from them, and use the corrected estimate if we find
+  an error in the original.
+- **Reproducibility of the original.** Coded for each project as: no data available; reproduced
+  (our estimate within 10% of the original's); or not reproduced (outside 10%).
 
 ## Effect sizes
 
@@ -182,11 +200,10 @@ this, and we record what is needed to check and correct for them:
   `langcog/251-rescue-projects/code/helper/parse_stats.R` so that the numbers are comparable with
   Boyce et al. (2023, 2024), with Hedges' small-sample correction. Signs are aligned so that the
   original effect is positive and an effect in the opposite direction is negative.
-- **Standardizer caveat [D5].** Those conversions give *d* for between-participant tests and
-  *d*<sub>z</sub> for within-participant tests. A Phase 2 that changes the design (for example
-  between → within) therefore changes the standardizer as well as the estimate. Proposed: in that
-  case also compute Phase 2 with the Phase 1 standardizer where the data allow, use that as primary,
-  and flag the project.
+- **Standardizer.** Those conversions give *d* for between-participant tests and *d*<sub>z</sub>
+  for within-participant tests. A Phase 2 that changes the design (for example between → within)
+  therefore changes the standardizer as well as the estimate; in that case we recompute the Phase 2
+  effect on the Phase 1 scale where the data allow, and flag the project.
 - **Effect size ratio (primary for RQ2).** For each phase, *r* = SMD<sub>phase</sub> /
   SMD<sub>original</sub>. *r* = 1 means the original effect size was recovered; *r* = 0 means no
   effect; *r* < 0 means the opposite direction.
@@ -246,7 +263,6 @@ add_ratios <- function(proj) {
   proj |>
     mutate(r1 = d1 / d_orig, r2 = d2 / d_orig,
            change = r2 - r1,
-           change_eb = (d2 - eb_predict(d1, se1)) / d_orig,
            se_ratio = se2 / se1,
            se_ratio_from_n = sqrt(n1 / n2))
 }
@@ -267,8 +283,6 @@ success_table <- function(proj) {
     relocate(Phase)
 }
 
-# RQ2: change in effect size ratio (Phase 2 minus Phase 1), pooled over all projects. The raw
-# change is confirmatory; the change beyond the empirical-Bayes prediction is the robustness check.
 # Inverse-variance-weighted (random-effects) pooled change, so that noisy projects count for less.
 # The sampling variance of r2 - r1 treats the original SMD as fixed.
 weighted_change <- function(proj) {
@@ -278,11 +292,16 @@ weighted_change <- function(proj) {
   tibble(n = nrow(proj), mean = m$mu, low = m$mu - 1.96 * se, high = m$mu + 1.96 * se)
 }
 
+# RQ2: change in effect size ratio (Phase 2 minus Phase 1), pooled over all projects, and the
+# registered robustness checks.
 ratio_table <- function(proj) {
+  big <- proj |> filter(abs(d_orig) >= .2)
   bind_rows(
-    mean_ci(proj$change)    |> mutate(Estimate = "Change in ratio (confirmatory)"),
-    mean_ci(proj$change_eb) |> mutate(Estimate = "Change beyond regression to the mean (robustness)"),
-    weighted_change(proj)   |> mutate(Estimate = "Inverse-variance-weighted change (robustness)")
+    mean_ci(proj$change)  |> mutate(Estimate = "Mean change in ratio (confirmatory)"),
+    weighted_change(proj) |> mutate(Estimate = "Inverse-variance-weighted change (robustness)"),
+    tibble(n = nrow(proj), mean = median(proj$change), low = NA_real_, high = NA_real_) |>
+      mutate(Estimate = "Median change (robustness)"),
+    mean_ci(big$change)   |> mutate(Estimate = "Excluding originals with |SMD| < .2 (robustness)")
   ) |>
     transmute(Estimate, k = n, Mean = sprintf("%.2f", mean),
               `95% CI` = if_else(is.na(low), "", sprintf("[%.2f, %.2f]", low, high)))
@@ -321,7 +340,7 @@ ratio_plot <- function(proj) {
 - **Primary estimate and test.** The mean, across all included projects, of the change in effect
   size ratio, *r*<sub>2</sub> − *r*<sub>1</sub>, with a 95% CI. Prediction: the mean change is
   greater than 0, because better measurement reduces the attenuation of standardized effects
-  (one-sided *t* test, α = .05) **[D6]**. Given the expected number of
+  (one-sided *t* test, α = .05). Given the expected number of
   projects, this is primarily an estimate with a wide interval (see
   [Sensitivity analysis](#sensitivity)).
 - **Why pooled.** If Phase 2 changed nothing, the Phase 1 and Phase 2 estimates would both be
@@ -330,29 +349,24 @@ ratio_plot <- function(proj) {
   inclusion does not depend on the Phase 1 result**. Any subgroup defined by the Phase 1 result
   (such as rescues or upgrades) is biased by regression to the mean: projects selected for a low
   Phase 1 estimate rise on average, and those selected for a high one fall.
-- **Robustness to selection on Phase 1.** Excluding Track 2 projects, and opting in after seeing
-  Phase 1, can make inclusion depend on the Phase 1 result (see
-  [Selection on the Phase 1 result](#selection-on-the-phase-1-result)). As a robustness check we
-  report the pooled change relative to an empirical-Bayes prediction of Phase 2 from Phase 1 (the
-  Phase 1 estimate shrunk toward the class mean in proportion to its standard error). Because it
-  conditions on the Phase 1 estimate, it remains approximately unbiased under such selection. If
-  the two estimates differ materially, we report both and say so.
+- **Selection on Phase 1.** Excluding Track 2 projects, and opting in after seeing Phase 1, can
+  make inclusion depend on the Phase 1 result (see
+  [Selection on the Phase 1 result](#selection-on-the-phase-1-result)). The registration includes
+  no correction for this; the sensitivity analysis below shows how large the resulting bias could
+  be.
 - **Interpretation.** Changes that make measurement more reliable are expected to *increase* the
   standardized effect, because measurement error inflates the standardizer. Changes to sample size
   alone are not: they change precision, not the expected effect. The change-category analysis
-  below (exploratory) looks at this directly. A Phase 2 whose ratio stays low with a narrow
-  interval is evidence that the true effect is small, and we will describe it that way, not as a
-  failed rescue.
+  below (exploratory) looks at this directly.
 - **Sample size and noise.** A smaller sample makes an estimate noisier, not larger on average:
   small samples inflate effects only when results are filtered on significance, and every included
   project is analysed whatever its result. We report the Phase 2 / Phase 1 sample-size ratio, use
   Hedges' correction, and add an inverse-variance-weighted pooled change as a robustness check, so
   that noisy projects count for less. (Sample size does affect RQ1, because the subjective score
   takes significance into account.)
-- **Robustness to small originals.** Ratios are unstable when the original SMD is small. We report
-  the median change and a version excluding projects with |SMD<sub>original</sub>| < .2 **[D7]**,
-  and the same analysis on the SMD scale (*d*<sub>2</sub> − *d*<sub>1</sub>, random-effects
-  meta-analysis).
+- **Robustness checks (registered).** A version that weights projects by their precision, so that
+  noisy projects count for less; the median change; and a version excluding originals with very
+  small effects (|SMD<sub>original</sub>| < .2), where ratios are unstable.
 
 ## RQ3: precision
 
@@ -390,24 +404,29 @@ All exploratory and labelled as such; *k* is too small for confirmatory moderato
 1. **Change category.** RQ1 and RQ2 outcomes by the categories in each project's Changes table
    (projects can have more than one), and by the Phase 2 / Phase 1 sample-size ratio, the strongest
    correlate in Boyce et al. (2024).
-2. **Textual ambiguity of the original procedure** as a covariate of Phase 1 and Phase 2 success
-   and of the effect size ratio **[D8]**. Candidate measures: (a) the number of rows in the
-   report's "Differences from the original study" table plus the choices listed in its Analysis
-   plan as not specified by the original; (b) an agent-coded count of procedural details a
-   replicator would need but the original Methods does not give, checked by a human coder on a
-   subset. Open: how systematic the rating should be, and what coding system to use.
+2. **Openness and ambiguity of the original.** How open the original materials and data were, and
+   how ambiguous the original paper's procedure was, as qualitative predictors of success
+   **[D8]**. Candidate measures of ambiguity: (a) the number of rows in the report's "Differences
+   from the original study" table plus the choices listed in its Analysis plan as not specified by
+   the original; (b) an agent-coded count of procedural details a replicator would need but the
+   original Methods does not give, checked by a human coder on a subset.
 3. **Agent reproducibility audits** **[D9]**. (a) Original papers: an agent checks each original
    paper's reported statistics for internal consistency (test statistic, df and *p*;
    GRIM/GRIMMER-style checks of means and SDs where *N* is known) and lists flagged issues, which a
    person verifies. Outcome: the number of verified issues per paper, reported descriptively and as a
    covariate of replication success. (b) Student pipelines: the re-run described under
    [Key effect and its extraction](#key-effect-and-its-extraction); outcome: the rate of mismatches
-   between re-run and reported key statistics. Open: when the audits happen, and who runs and
-   verifies them.
-4. The Boyce et al. (2023, 2024) project covariates, as correlations with Phase 1 and Phase 2
-   scores.
+   between re-run and reported key statistics. If a student has not already added a
+   reproducibility attempt for the original to their report, we add one to the analysis pipeline
+   where possible (see [Key effect and its extraction](#key-effect-and-its-extraction)). Open:
+   when the audits happen, and who runs and verifies them.
+4. **Comparison with Boyce et al. (2024)**, described above.
 
-## Possible second aim: reproducibility with and without a researcher **[D14]**
+## Outside this registration
+
+The registration does not cover the two items below. They are kept here so the plan is complete.
+
+### Possible second aim: reproducibility with and without a researcher **[D14]**
 
 Problem Set 3 (due November 22) has two students per paper reproduce a recent open-data article
 with an agent under their direction, within 4 hours, and give a verdict on each target outcome.
@@ -422,12 +441,11 @@ researcher-directed with fully automated reproducibility on the same corpus.
   about students, so analysing them falls under the same new IRB protocol as the measures below.
 - This addresses a different question from RQ1–3, so it may fit better as a companion paper.
 
-## Measures that need a separate protocol (not part of this registration)
+### Measures that need a separate protocol **[D10]**
 
 Each of these makes students, not their experiments, the object of study. Each needs a new IRB
 protocol and sign-off from the Stanford student research committee before anything is collected,
-and participation must not affect grades. They are listed here so the plan is complete; none will be
-collected under this registration **[D10]**.
+and participation must not affect grades.
 
 | Measure | Idea | Main concerns |
 |---|---|---|
@@ -448,7 +466,9 @@ standard error 1/1.4 of Phase 1's, and its true effect is the Phase 1 true effec
 where *g* is the proportional gain in the true effect from better methods. With replications
 recovering about half the original effect, *g* = 0.3 moves the expected effect size ratio from about
 0.50 to 0.65. To mimic the Track 2 exclusion, a selection scenario drops each project with a
-successful Phase 1 with probability .3.
+successful Phase 1 with probability .3. The empirical-Bayes correction shown in the simulation was
+considered as a robustness check but is not part of the registration; it appears here only to show
+the size of the regression-to-the-mean bias.
 
 ```{r}
 #| label: simulation
@@ -645,26 +665,26 @@ proj |>
 - `data/ratings.csv`: one row per project × phase × rater (four raters): score, date, materials
   rated (presentation or report).
 - `data/extracted/projects.csv`: one row per included project, built from the two files above.
-- Opt-in dates and Track 2 status are recorded privately (see
-  [Selection on the Phase 1 result](#selection-on-the-phase-1-result)) and reported in aggregate.
 - Student repositories are public under the psych251 GitHub organization. Which students opted in
   is recorded privately until the author list is public **[D11]**.
 
-# Decision points {#decision-points}
+# Decisions {#decision-points}
 
-| | Decision | Options | Proposed or decided | Status |
-|---|---|---|---|---|
-| D1 | Project-level exclusions | As above; also exclude if Phase 2 deviates from its preregistration in a way that changes the key test? | As above, plus list and justify any others before unblinding | Open |
-| D2 | Rescue vs upgrade | Classify and compare; treat as one category | One category, never compared; conditional rate reported descriptively for the Boyce et al. (2024) comparison only | **Decided Nov 2** |
-| D3 | When and from what staff rate each phase | Both at final presentations; each phase as its data come in | Phase 1 at the midterms, or from the report if data were not in; Phase 2 at the finals, or from the final report; Phase 1 always before Phase 2 data exist | **Decided Nov 2** |
-| D4 | Raters | Two TAs; two TAs excluding the project's own; MCF + one TA as in 2024; all four staff | All four staff rate every project; score is the mean | **Decided Nov 2** |
-| D5 | Standardizer when Phase 2 changes design | Use the conversion as is; recompute with the Phase 1 standardizer | Recompute where data allow; flag | Open |
-| D6 | RQ2 confirmatory test | One-sided pooled *t* test; estimation only; Bayesian | One-sided pooled *t* test plus estimate and CI; empirical-Bayes-corrected change as robustness check | Open |
-| D7 | Guard against small original SMDs | None; exclude |SMD| < .2 as a robustness check; use the difference scale | Robustness check only | Open |
-| D8 | Ambiguity ratings | Count from report tables; agent-coded with human check; both. How systematic, what coding system | Both, (a) primary | Open |
-| D9 | Agent reproducibility audits | When (before or after Phase 2 data), who runs them, who verifies (TA or student), whether students see results before Phase 2 | Run after Phase 2 data are in; TA verifies | Open |
-| D10 | Attitudes, chat logs, comprehension quiz | Pursue some under a new protocol; drop for 2026 | Decide after checking IRB and student research committee timelines | Open: needs new IRB |
-| D11 | Public roster of opted-in projects | Public now; private until the author list is public | Private until the paper | Open |
-| D12 | Phase 2 deadline and late projects | Include all projects with Phase 2 data by Nov 30; later | Nov 30 (the M5 data deadline) | Open |
-| D14 | PS3 reproducibility as a second aim | Leave out; add as a second aim here; companion paper | Add a fully automated baseline, frozen before student verdicts are read; decide where it is reported | Open, **needs specifying by Nov 22** |
-| D13 | Scope: one year or a cumulative series | Report 2026 alone; register 2026 as wave 1 of a series that pools future years with the same two-phase design | Report 2026 now and register it as wave 1; earlier years are not pooled because the design is new | Open |
+Status as of the registration on November 28, 2026.
+
+| | Decision | Outcome | Status |
+|---|---|---|---|
+| D1 | Project-level exclusions | No Phase 2 data, or key statistic not computable for the original, Phase 1 or Phase 2; each listed with its reason | Registered |
+| D2 | Rescue vs upgrade | One group, not compared (small *k*; regression to the mean) | Registered |
+| D3 | When staff rate each phase | Phase 1 at the midterms; Phase 2 at the final presentations | Registered |
+| D4 | Raters | All four staff; score is the mean | Registered |
+| D5 | Standardizer when Phase 2 changes design | Recompute Phase 2 on the Phase 1 scale where the data allow | Registered once the suggested edit removing "(Open)" is accepted |
+| D6 | RQ2 test | One-sided *t* test on the mean change in ratio, read mainly as an estimate | Registered once the suggested edit removing "(Open)" is accepted |
+| D7 | Robustness checks | Precision-weighted change; median change; excluding originals with very small effects. The empirical-Bayes correction was dropped | Registered |
+| D8 | Openness and ambiguity of the original | Qualitative predictors of success; measurement system still to choose | Exploratory, open |
+| D9 | Agent reproducibility audits | Audits of the original papers and of student pipelines; when and by whom still to choose | Exploratory, open |
+| D10 | Attitudes, chat logs, comprehension quiz | Need a new IRB protocol | Not in the registration |
+| D11 | Public roster of opted-in projects | Private until the author list is public | Open |
+| D12 | Stopping rule | Projects with Phase 2 data by December 14, 2026 | Registered |
+| D13 | Scope: one year or a cumulative series | Report 2026 now; possibly register as wave 1 | Open |
+| D14 | PS3 reproducibility as a second aim | Not part of this registration | Not in the registration |
