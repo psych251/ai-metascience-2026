@@ -37,6 +37,11 @@ raw_ok   <- !p$project %in% c("leahy2020", "stephens2012")
 rq2      <- ratio_results(p)
 test2    <- t.test(p$change, alternative = "greater")
 rq3_raw  <- mean_ci(p$gain_raw[raw_ok]); rq3_std <- mean_ci(p$gain_std)
+if (have_ratings) {
+  ratings <- read_csv("data/ratings.csv") |> filter(project %in% included$project)
+  scores  <- ratings |> group_by(project, phase) |> summarise(score = mean(score, na.rm = TRUE), .groups = "drop") |>
+    pivot_wider(names_from = phase, values_from = score)
+}
 ```
 
 ::: {.callout-note icon=false}
@@ -53,6 +58,9 @@ project's extraction, and MCF reviews and rewrites the text.*
 #| label: summary
 #| echo: false
 #| results: asis
+cat("**We predicted that Phase 2 would replicate more often and recover more of the original effects. Neither happened.**\n\n")
+if (have_ratings) cat(sprintf("- **Replication success (RQ1).** Staff judged %d of %d projects a success in Phase 1 (%s) and %d of %d in Phase 2 (%s).\n",
+    sum(scores$phase1 >= .75), nrow(scores), pct(mean(scores$phase1 >= .75)), sum(scores$phase2 >= .75), nrow(scores), pct(mean(scores$phase2 >= .75))))
 cat(sprintf("- **Effect size (RQ2).** On average Phase 1 recovered %s of the original effect and Phase 2 %s. The mean change was **%s** (95%% CI), one-sided *t*(%d) = %.2f, *p* = %.3f, *k* = %d.\n",
             pct(mean(p$r1)), pct(mean(p$r2)), fmt_ci(rq2$mean[1], rq2$low[1], rq2$high[1]), test2$parameter, test2$statistic, test2$p.value, nrow(p)))
 cat(sprintf("- **Precision (RQ3).** In original units, Phase 2 standard errors were %.2f times what sample size alone predicts (95%% CI [%.2f, %.2f], *k* = %d); below 1 means more precise.\n",
@@ -84,9 +92,6 @@ if (!have_ratings) {
 ```{r}
 #| label: rq1-results
 #| eval: !expr have_ratings
-ratings <- read_csv("data/ratings.csv") |> filter(project %in% included$project)
-scores  <- ratings |> group_by(project, phase) |> summarise(score = mean(score, na.rm = TRUE), .groups = "drop") |>
-  pivot_wider(names_from = phase, values_from = score)
 bind_rows(boot_prop(scores$phase1 >= .75) |> mutate(Phase = "Phase 1", `Mean score` = mean(scores$phase1, na.rm = TRUE)),
           boot_prop(scores$phase2 >= .75) |> mutate(Phase = "Phase 2", `Mean score` = mean(scores$phase2, na.rm = TRUE))) |>
   transmute(Phase, Successes = sprintf("%d of %d", successes, k), Rate = pct(rate),
@@ -105,7 +110,7 @@ scores |> left_join(labels, by = "project") |> mutate(study = fct_reorder(study,
   mutate(Phase = recode(Phase, phase1 = "Phase 1", phase2 = "Phase 2")) |>
   ggplot(aes(score, study)) + geom_vline(xintercept = .75, colour = "grey55", linetype = "dashed") +
   geom_line(aes(group = study), colour = "grey75", linewidth = .8) +
-  geom_point(aes(colour = Phase, shape = Phase), size = 3) +
+  geom_point(aes(colour = Phase, shape = Phase, size = Phase)) + scale_size_manual(values = c(4.6, 2.4), guide = "none") +
   scale_colour_manual(values = phase_colors) + scale_shape_manual(values = c(16, 17)) + scale_x_continuous(limits = c(0, 1)) +
   labs(x = "Mean staff rating", y = NULL, colour = NULL, shape = NULL)
 ```
@@ -130,8 +135,8 @@ failed <- filter(both, phase1 < .75)
 #| eval: !expr have_ratings
 #| results: asis
 lt <- rater_cor[lower.tri(rater_cor)]
-cat(sprintf("**Rater agreement.** Spearman correlations between pairs of raters ran from %.2f to %.2f (mean %.2f). Ratings of the same project and phase spanned more than .25 in %d of %d cases.\n\n",
-            min(lt), max(lt), mean(lt), sum(spread$range > .25), nrow(spread)))
+cat(sprintf("**Rater agreement.** Spearman correlations between pairs of raters ran from %.2f to %.2f (mean %.2f). Ratings of the same project and phase spanned more than .25 in %d of %d cases. The three TAs gave identical ratings in %d of %d. One rating is missing (MCF, sarmien22026 Phase 2), so that score is the mean of three.\n\n",
+            min(lt), max(lt), mean(lt), sum(spread$range > .25), nrow(spread), sum(wide$AWMT == wide$DW & wide$DW == wide$JM), nrow(wide)))
 cat(sprintf("**Next to Boyce et al. (2024), descriptive only.** Of the %d projects that failed in Phase 1, %d (%s) succeeded in Phase 2. In 2024, 5 of 17 rescues (29%%) did. The two studies differ in who ran the second attempt, when, and with what budget and tools, so this is not a formal comparison.\n",
             nrow(failed), sum(failed$phase2 >= .75), pct(mean(failed$phase2 >= .75))))
 ```
@@ -164,6 +169,19 @@ ggplot(fig, aes(r, study, colour = Phase)) +
 rq2 |> transmute(Estimate, k, `Change in ratio, Phase 2 minus Phase 1 [95% CI]` = fmt_ci(mean, low, high)) |>
   knitr::kable(caption = "Change in effect size ratio, pooled over projects. The first row is the registered primary estimate; the others are the registered robustness checks. No original effect is below 0.2, so the last row equals the first.")
 ```
+
+```{r}
+#| label: rq2-sensitivity
+drop <- list(`All projects` = character(), `Without leahy2020 (new measure in Phase 2)` = "leahy2020",
+             `Without sarmien22026 (effect reversed in Phase 2)` = "sarmien22026", `Without either` = c("leahy2020", "sarmien22026"))
+imap_dfr(drop, ~ mean_ci(p$change[!p$project %in% .x]) |> mutate(Projects = .y)) |>
+  transmute(Projects, k, `Mean change [95% CI]` = fmt_ci(mean, low, high)) |>
+  knitr::kable(caption = "Post hoc, not registered: how much the two largest changes drive the estimate.")
+```
+
+The effect size ratio fell in `r sum(p$change < 0)` projects and rose in `r sum(p$change > 0)`. The
+selection the registration worried about does not explain this. Every student opted in, and the one
+excluded project replicated in Phase 1, which would bias the change upward if anything.
 
 # RQ3: precision beyond sample size
 
@@ -206,9 +224,11 @@ The correlation between the change in ratio and the log Phase 2 / Phase 1 sample
 within 10%; the other 7 have no open data (`data/original_reproducibility.csv`).
 
 **Students' pipelines.** We computed every key statistic independently from the students' cleaned
-data and compared it with their own code's result. All of them matched, except in two cases where we
-used a different sample on purpose, to apply only the preregistered exclusions (feng2024 Phase 2,
-sarmien22026 Phase 1).
+data and compared it with their own code's result. All of them matched (the three Bayesian projects to
+within sampling error), except in two cases where we used a different sample on purpose, to apply only
+the preregistered exclusions (feng2024 Phase 2, sarmien22026 Phase 1). pan2023 Phase 2 could not be
+recomputed: its repository has only summary results. 18 of the 19 reports re-ran unmodified; osborne2026
+stops in an exploratory section, after its key test (`data/rerun_log.csv`).
 
 # All extracted effects
 
