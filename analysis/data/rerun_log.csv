@@ -1,12 +1,12 @@
 project,commit,result,seconds,note
-bian2018,94e9fad,running,,Bayesian model
+bian2018,94e9fad,runs,1600,Fits Stan models
 castiello2026,02cf75e,runs,17,
 feng2024,a2e6d6e,runs,21,
 galinsky2008,4172e00,runs,12,
-jara-ettinger2021,32119e0,pending,,Exploratory model needs CmdStan; being installed
+jara-ettinger2021,32119e0,runs,403,Needs CmdStan 2.37 or later and brms 2.24
 kopf2013,e6b13c4,runs,10,
 leahy2020,33f058a,runs,8,
-osborne2026,1b93ef2,fails,,"Exploratory sentiment section needs the AFINN lexicon, which textdata only downloads interactively. The key test comes earlier"
+osborne2026,1b93ef2,fails,,Stops in an exploratory sentiment section: the AFINN lexicon can only be downloaded interactively. The key test comes earlier and runs
 pan2023,51ba4aa,runs,10,Phase 1 only: the repository has no Phase 2 raw data
 pardos2024,aa392dc,runs,9,
 patil2018,5a75490,runs,13,
@@ -14,7 +14,7 @@ sarmien22026,3a5c56a,runs,14,
 schapiro2013,32e6fd2,runs,13,
 sievers2012,bdc5397,runs,16,
 stephens2012,c5d7463,runs,10,
-stsiampkouskaya2021,cf05163,running,,Bayesian model
-wang2026,13b9b8a,running,,Bayesian model
+stsiampkouskaya2021,cf05163,runs,1837,Fits Stan models. Needs ggplot2 3.5 or later; resumed from its cached fits after that update
+wang2026,13b9b8a,runs,1267,Fits Stan models
 yin2024,5d447c0,runs,13,
 zeelenberg1996,c627b9e,runs,18,
