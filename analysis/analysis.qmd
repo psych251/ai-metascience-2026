@@ -1,0 +1,188 @@
+---
+title: "Class metascience 2026: registered analyses"
+subtitle: "Registration: <https://osf.io/4hx8e>"
+date: today
+date-format: long
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+    code-fold: true
+    code-summary: "Show code"
+    theme: cosmo
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(tidyverse)
+source("R/analysis.R")
+set.seed(20261228)
+phase_colors <- c(`Phase 1` = "#257de0", `Phase 2` = "#C07A1E")
+theme_set(theme_minimal(base_size = 12) + theme(panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(),
+                                                legend.position = "top", plot.title.position = "plot"))
+manifest <- read_csv("manifest.csv")
+effects  <- read_csv("data/effects.csv", col_types = cols(note = "c", stat = "c"))
+labels   <- manifest |> transmute(project, study = original)
+p        <- project_table(effects) |> left_join(labels, by = "project")
+included <- filter(manifest, include == "yes")
+have_ratings <- file.exists("data/ratings.csv")
+fmt_ci   <- function(m, l, h, d = 2) if_else(is.na(l), sprintf("%.*f", d, m), sprintf("%.*f [%.*f, %.*f]", d, m, d, l, d, h))
+pct      <- function(x) scales::percent(x, accuracy = 1)
+raw_ok   <- !p$project %in% c("leahy2020", "stephens2012")
+rq2      <- ratio_results(p)
+test2    <- t.test(p$change, alternative = "greater")
+rq3_raw  <- mean_ci(p$gain_raw[raw_ok]); rq3_std <- mean_ci(p$gain_std)
+```
+
+::: {.callout-note icon=false}
+## AI use
+
+Claude Code wrote the extraction code, the analysis code and the first draft of this text. MCF
+approved the extraction rules before any effect was extracted. *Still to do: a TA checks each
+project's extraction, and MCF reviews and rewrites the text.*
+:::
+
+# Summary
+
+```{r}
+#| label: summary
+#| echo: false
+#| results: asis
+cat(sprintf("- **Effect size (RQ2).** On average Phase 1 recovered %s of the original effect and Phase 2 %s. The mean change was **%s** (95%% CI), one-sided *t*(%d) = %.2f, *p* = %.3f, *k* = %d.\n",
+            pct(mean(p$r1)), pct(mean(p$r2)), fmt_ci(rq2$mean[1], rq2$low[1], rq2$high[1]), test2$parameter, test2$statistic, test2$p.value, nrow(p)))
+cat(sprintf("- **Precision (RQ3).** In original units, Phase 2 standard errors were %.2f times what sample size alone predicts (95%% CI [%.2f, %.2f], *k* = %d); below 1 means more precise.\n",
+            exp(rq3_raw$mean), exp(rq3_raw$low), exp(rq3_raw$high), rq3_raw$k))
+if (!have_ratings) cat("- **Replication success (RQ1).** Not run yet: the staff ratings are merged only after the effects are locked.\n")
+```
+
+# Sample
+
+```{r}
+#| label: sample
+#| echo: false
+#| results: asis
+cat(sprintf("All 20 students opted in. %d projects are included; boger2026 took the scientific-extension track and is excluded as registered. RQ1 uses all %d, RQ2 uses %d (kopf2013 and sievers2012 have omnibus key tests with no single effect size), and RQ3 uses %d in original units (leahy2020 and stephens2012 changed their measure between phases).\n",
+            nrow(included), nrow(included), nrow(p), sum(raw_ok)))
+```
+
+# RQ1: replication success
+
+```{r}
+#| label: rq1
+#| echo: false
+#| results: asis
+if (!have_ratings) {
+  cat("::: {.callout-warning icon=false}\n## Waiting for the ratings\n\nThe effects file is locked first, so that no extraction decision can depend on the ratings.\n:::\n")
+}
+```
+
+```{r}
+#| label: rq1-results
+#| eval: !expr have_ratings
+ratings <- read_csv("data/ratings.csv") |> filter(project %in% included$project)
+scores  <- ratings |> group_by(project, phase) |> summarise(score = mean(score, na.rm = TRUE), .groups = "drop") |>
+  pivot_wider(names_from = phase, values_from = score)
+bind_rows(boot_prop(scores$phase1 >= .75) |> mutate(Phase = "Phase 1", `Mean score` = mean(scores$phase1, na.rm = TRUE)),
+          boot_prop(scores$phase2 >= .75) |> mutate(Phase = "Phase 2", `Mean score` = mean(scores$phase2, na.rm = TRUE))) |>
+  transmute(Phase, Successes = sprintf("%d of %d", successes, k), Rate = pct(rate),
+            `95% CI` = sprintf("[%s, %s]", pct(low), pct(high)), `Mean score` = round(`Mean score`, 2)) |>
+  knitr::kable(caption = "Projects judged a successful replication (mean staff rating of .75 or more). Registered as an estimate, with no test.")
+```
+
+# RQ2: effect size
+
+Each replication effect is divided by the original effect: 1 means the original size was recovered,
+0 means no effect, and negative values are in the opposite direction.
+
+```{r}
+#| label: fig-ratio
+#| fig-cap: "Replication effect as a proportion of the original effect, by project, ordered by Phase 1. Bars are 95% confidence intervals from the replication's standard error only, treating the original effect as fixed. Solid line: no effect. Dashed line: the original effect size."
+#| fig-width: 8.5
+#| fig-height: 7.5
+fig <- p |>
+  mutate(study = fct_reorder(study, r1)) |>
+  select(study, d_original, `Phase 1_r` = r1, `Phase 2_r` = r2, `Phase 1_se` = d_se_phase1, `Phase 2_se` = d_se_phase2) |>
+  pivot_longer(-c(study, d_original), names_to = c("Phase", ".value"), names_sep = "_") |>
+  mutate(half = 1.96 * se / d_original)
+ggplot(fig, aes(r, study, colour = Phase)) +
+  geom_vline(xintercept = 0, colour = "grey55") + geom_vline(xintercept = 1, colour = "grey55", linetype = "dashed") +
+  geom_linerange(aes(xmin = r - half, xmax = r + half), position = position_dodge2(width = .6, reverse = TRUE), linewidth = .7) +
+  geom_point(position = position_dodge2(width = .6, reverse = TRUE), size = 2.8) +
+  scale_colour_manual(values = phase_colors) +
+  labs(x = "Effect size ratio (replication / original)", y = NULL, colour = NULL)
+```
+
+```{r}
+#| label: rq2-table
+rq2 |> transmute(Estimate, k, `Change in ratio, Phase 2 minus Phase 1 [95% CI]` = fmt_ci(mean, low, high)) |>
+  knitr::kable(caption = "Change in effect size ratio, pooled over projects. The first row is the registered primary estimate; the others are the registered robustness checks. No original effect is below 0.2, so the last row equals the first.")
+```
+
+# RQ3: precision beyond sample size
+
+```{r}
+#| label: rq3-table
+bind_rows(rq3_raw |> mutate(Scale = "Original units (primary)"), rq3_std |> mutate(Scale = "Standardized")) |>
+  transmute(Scale, k, `SE ratio beyond N [95% CI]` = fmt_ci(exp(mean), exp(low), exp(high))) |>
+  knitr::kable(caption = "Phase 2 standard error relative to Phase 1, after removing the change expected from sample size alone. Below 1 means more precise than sample size predicts. The standardized version is close to 1 by construction (see deviations, item 2).")
+```
+
+```{r}
+#| label: fig-precision
+#| fig-cap: "Phase 2 standard error relative to what sample size alone predicts, in original units. Left of the line: more precise than expected."
+#| fig-width: 8.5
+#| fig-height: 5
+p[raw_ok, ] |> mutate(study = fct_reorder(study, -gain_raw)) |>
+  ggplot(aes(exp(gain_raw), study)) + geom_vline(xintercept = 1, colour = "grey55") +
+  geom_point(size = 2.8, colour = phase_colors[[2]]) + scale_x_log10(breaks = c(.6, .7, .8, .9, 1, 1.2, 1.4, 1.6)) +
+  labs(x = "SE ratio beyond sample size (log scale)", y = NULL)
+```
+
+# Exploratory
+
+```{r}
+#| label: exploratory
+cats <- read_csv("data/change_categories.csv") |> pivot_longer(-project, names_to = "Category", values_to = "used")
+p |> select(project, change) |> inner_join(cats, by = "project", relationship = "one-to-many") |>
+  group_by(Category, used) |> summarise(k = n(), m = mean(change), .groups = "drop") |>
+  pivot_wider(names_from = used, values_from = c(k, m)) |> filter(!is.na(k_1)) |>
+  transmute(Category = str_to_sentence(str_replace(Category, "_", " and ")), `k with` = k_1, `Mean change with` = round(m_1, 2),
+            `k without` = coalesce(k_0, 0L), `Mean change without` = round(m_0, 2)) |>
+  knitr::kable(caption = "Change in effect size ratio by type of Phase 2 change (projects can have several). No project changed only its analysis. Descriptive: the groups are small and overlap.")
+r_n <- cor.test(log(p$n_phase2 / p$n_phase1), p$change)
+```
+
+The correlation between the change in ratio and the log Phase 2 / Phase 1 sample size ratio was
+`r sprintf("%.2f [%.2f, %.2f]", r_n$estimate, r_n$conf.int[1], r_n$conf.int[2])`.
+
+**Reproducibility of the originals.** All 12 originals with open data reproduced their key effect
+within 10%; the other 7 have no open data (`data/original_reproducibility.csv`).
+
+**Students' pipelines.** We computed every key statistic independently from the students' cleaned
+data and compared it with their own code's result. All of them matched, except in two cases where we
+used a different sample on purpose, to apply only the preregistered exclusions (feng2024 Phase 2,
+sarmien22026 Phase 1).
+
+# All extracted effects
+
+```{r}
+#| label: all-effects
+effects |> left_join(labels, by = "project") |>
+  mutate(study.x = recode(study.x, original = "Original", phase1 = "Phase 1", phase2 = "Phase 2")) |>
+  transmute(Project = study.y, Study = study.x, N = n, `d [95% CI]` = fmt_ci(d, d - 1.96 * d_se, d + 1.96 * d_se), Note = coalesce(note, "")) |>
+  knitr::kable(caption = "Standardized effects, positive in the direction of the original.")
+```
+
+# Deviations from the registration
+
+```{r}
+#| label: deviations
+#| echo: false
+#| results: asis
+cat(readLines("deviations.md")[-(1:5)], sep = "\n")
+```
