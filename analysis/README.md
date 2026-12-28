@@ -14,6 +14,7 @@ Registered analyses of the class metascience project (<https://osf.io/4hx8e>).
 | `projects/<project>/extract.R` | How that project's effect is computed, independently of the student's own code |
 | `04_combine.R` | Combines the 17 projects into `data/effects.csv` |
 | `analysis.qmd` | The registered analyses and the report |
+| `05_publish.sh` | Publishes the report to <https://mcfrank.quarto.pub/psych251-metascience-2026> |
 | `tests/test_conversions.R` | Checks the conversions by simulation, and our statistics against the students' |
 | `data/` | `effects.csv`, `extracted/`, `change_categories.csv`, `original_reproducibility.csv`, `rerun_log.csv` |
 
