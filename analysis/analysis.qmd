@@ -135,7 +135,7 @@ failed <- filter(both, phase1 < .75)
 #| eval: !expr have_ratings
 #| results: asis
 lt <- rater_cor[lower.tri(rater_cor)]
-cat(sprintf("**Rater agreement.** Spearman correlations between pairs of raters ran from %.2f to %.2f (mean %.2f). Ratings of the same project and phase spanned more than .25 in %d of %d cases. The three TAs gave identical ratings in %d of %d. One rating is missing (MCF, sarmien22026 Phase 2), so that score is the mean of three.\n\n",
+cat(sprintf("**Rater agreement.** Spearman correlations between pairs of raters ran from %.2f to %.2f (mean %.2f). Ratings of the same project and phase spanned more than .25 in %d of %d cases. The three TAs gave identical ratings in %d of %d. Raters scored independently, without discussing the projects first.\n\n",
             min(lt), max(lt), mean(lt), sum(spread$range > .25), nrow(spread), sum(wide$AWMT == wide$DW & wide$DW == wide$JM), nrow(wide)))
 cat(sprintf("**Next to Boyce et al. (2024), descriptive only.** Of the %d projects that failed in Phase 1, %d (%s) succeeded in Phase 2. In 2024, 5 of 17 rescues (29%%) did. The two studies differ in who ran the second attempt, when, and with what budget and tools, so this is not a formal comparison.\n",
             nrow(failed), sum(failed$phase2 >= .75), pct(mean(failed$phase2 >= .75))))
