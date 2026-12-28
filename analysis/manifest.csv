@@ -1,0 +1,21 @@
+project,original,branch,commit,committed_pt,phase1_data,phase2_data,include,note
+bian2018,"Bian, Leslie & Cimpian (2018)",main,94e9fadf47ca49cc96f3fd61f8dad886ca9d1048,2026-12-09 14:49:02 -0800,replication,replication-phase2,yes,
+boger2026,Boger & Firestone (2026),main,133c495ddaf215f9bbc5cc6561124570ff68b98a,2026-12-05 19:30:56 -0800,boger2026-e4-final,boger2026-e4-phase2,no,Track 2 (scientific extension): excluded by the registration
+castiello2026,Castiello et al. (2026),phase2-analysis,02cf75e5c2cbf74aa21ffa00216dd6af56ad40d0,2026-12-11 12:02:00 -0800,castiello2026-main,castiello2026-phase2,yes,Phase 2 is on the unmerged branch phase2-analysis
+feng2024,Feng & Rutledge (2024),main,a2e6d6e3681afe3c0547e81c25733f3e9dd38986,2026-12-08 11:49:51 -0800,feng2024-lite-final,feng2024-phase2,yes,
+galinsky2008,Galinsky et al. (2008),main,4172e008ff5dc2c2f9b072ca68d3c3dc578a3ce2,2026-12-07 23:55:02 -0800,galinsky2008-phase1-fullsample,galinsky2008-phase2,yes,
+jara-ettinger2021,Jara-Ettinger & Rubio-Fernandez (2021),main,32119e045878fccf8829ec550b82eaf5cfc0f8d0,2026-12-11 22:53:03 -0800,jara-ettinger2021-phase1,jara-ettinger2021-phase2,yes,
+kopf2013,Kopf et al. (2013),main,e6b13c4228ad69fd5abcfdb0d972ebec63f34dad,2026-12-09 21:23:33 -0800,full_experiment,rescue_final,yes,Omnibus key test: RQ1 only
+leahy2020,Leahy et al. (2020),main,33f058a75d951b6e6e3a1735b256979730fa5099,2026-12-10 13:59:24 -0800,leahy2020-final,leahy2020-phase2,yes,
+osborne2026,Osborne et al. (2026),main,1b93ef206f5d8c23c3f1850c3e261ba11f4a1f71,2026-12-09 16:29:13 -0800,osborne2026-phase2,osborne2026-extension,yes,The student's id 'osborne2026-phase2' is the Phase 1 sample
+pan2023,Pan & Rivers (2023),main,51ba4aa6318ad30f4260205af36d6dbfeeab5d30,2026-12-10 22:50:13 -0800,pan2023-final,pan2023-phase2,yes,Phase 2 raw data not in the repository; summary JSON only (requested from the student)
+pardos2024,Pardos & Bhandari (2024),main,aa392dc26de9cd656595f4f25007951f4ac509db,2026-12-05 18:48:57 -0800,pardos2024-stats,pardos2024-stats-phase2,yes,Labelled a scientific extension by the student; included because Phase 2 keeps the original comparison (AI hints vs control) with a newer model (MCF decision)
+patil2018,Patil & Duncan (2018),main,5a7549077f5226f4f7a03c3d9573fbfef5351bfe,2026-12-12 00:34:08 -0800,patil2018-pilot-b,patil2018-phase2,yes,Phase 1 data share an id with Pilot B; the report separates them by start date
+sarmien22026,Rios et al. (2024),main,3a5c56a4dcf3fea43e7cca51b5566da33bee0af7,2026-12-11 00:27:52 -0800,data/cleaned-data.csv,data/phase2-cleaned-data.csv,yes,
+schapiro2013,Schapiro et al. (2013),main,32e6fd265025840d9435abbdde975d582330a0ad,2026-12-05 10:44:36 -0800,schapiro2013-final,schapiro2013-phase2-pilot,yes,The id says pilot but holds the Phase 2 sample; check for pilot sessions
+sievers2012,Sievers et al. (2013),main,bdc539700ebb87066fd3388f313393159258af98,2026-12-10 04:32:20 -0800,sievers2012-final,sievers2012-phase2,yes,Omnibus key test: RQ1 only
+stephens2012,Stephens et al. (2012),main,c5d746338d17a0bf560d74429fbd2596f1f6ae7b,2026-12-09 15:56:31 -0800,stephens2012-final,stephens2012-phase2,yes,"Phase 1 sessions run to 2026-12-01, after the midterm ratings and the registration"
+stsiampkouskaya2021,Stsiampkouskaya et al. (2021),main,cf05163a52b84ef7febf24bc5ca957224b8e5fe2,2026-12-10 02:42:53 -0800,data/anonymized (Nov 4 export),data/anonymized (Dec 2 export),yes,
+wang2026,Wang et al. (2026),main,13b9b8a6f9a39d19cc62abaca4c088f0074ec1ab,2026-12-11 09:52:45 -0800,wang2026-exp1-main,wang2026-phase2,yes,
+yin2024,"Yin, Jia & Wakslak (2024)",main,5d447c0ba64599b041a4693fd88deb5c0de6fae9,2026-12-10 22:22:33 -0800,yin2024-label-final,yin2024-label-phase2,yes,
+zeelenberg1996,Zeelenberg et al. (1996),main,c627b9e3ca882b218ea9e5885e1e35ff98931106,2026-12-09 12:19:47 -0800,zeelenberg1996-final,zeelenberg1996-phase2,yes,

@@ -1,0 +1,20 @@
+project,original,outcome,ps3_reports,note
+bian2018,"Bian, Leslie & Cimpian (2018)",within 10%,1,Differences at the third decimal (sampling)
+castiello2026,Castiello et al. (2026),within 10%,2,Lower interval bound differs by 0.01
+feng2024,Feng & Rutledge (2024),within 10%,2,
+galinsky2008,Galinsky et al. (2008),no data,0,
+jara-ettinger2021,Jara-Ettinger & Rubio-Fernandez (2021),within 10%,1,
+kopf2013,Kopf et al. (2013),no data,0,
+leahy2020,Leahy et al. (2020),no data,0,
+osborne2026,Osborne et al. (2026),within 10%,2,
+pan2023,Pan & Rivers (2023),within 10%,1,
+pardos2024,Pardos & Bhandari (2024),within 10%,2,"One report covers the key contrast (statistics lesson); the other covers the all-lessons contrast, which also reproduces"
+patil2018,Patil & Duncan (2018),within 10%,2,Interval ends differ by 0.01 points
+sarmien22026,Rios et al. (2024),within 10%,2,One checker calls the result fragile
+schapiro2013,Schapiro et al. (2013),no data,0,
+sievers2012,Sievers et al. (2013),within 10%,2,Needs three choices the paper does not state
+stephens2012,Stephens et al. (2012),no data,0,
+stsiampkouskaya2021,Stsiampkouskaya et al. (2021),no data,0,
+wang2026,Wang et al. (2026),within 10%,1,Interval ends differ by 0.01 (sampling)
+yin2024,"Yin, Jia & Wakslak (2024)",within 10%,1,Interval ends differ by 0.01 (bootstrap)
+zeelenberg1996,Zeelenberg et al. (1996),no data,0,

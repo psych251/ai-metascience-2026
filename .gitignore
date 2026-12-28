@@ -10,3 +10,9 @@ writeup/.quarto/
 # local course materials and papers (not for a public repo)
 course_materials/
 original_papers/
+
+# student repositories and their re-rendered reports: rebuilt from analysis/manifest.csv
+analysis/cache/
+analysis/rerun/
+analysis/*.html
+analysis/*_files/

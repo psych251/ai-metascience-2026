@@ -1,0 +1,20 @@
+project,commit,result,seconds,note
+bian2018,94e9fad,running,,Bayesian model
+castiello2026,02cf75e,runs,17,
+feng2024,a2e6d6e,runs,21,
+galinsky2008,4172e00,runs,12,
+jara-ettinger2021,32119e0,pending,,Exploratory model needs CmdStan; being installed
+kopf2013,e6b13c4,runs,10,
+leahy2020,33f058a,runs,8,
+osborne2026,1b93ef2,fails,,"Exploratory sentiment section needs the AFINN lexicon, which textdata only downloads interactively. The key test comes earlier"
+pan2023,51ba4aa,runs,10,Phase 1 only: the repository has no Phase 2 raw data
+pardos2024,aa392dc,runs,9,
+patil2018,5a75490,runs,13,
+sarmien22026,3a5c56a,runs,14,
+schapiro2013,32e6fd2,runs,13,
+sievers2012,bdc5397,runs,16,
+stephens2012,c5d7463,runs,10,
+stsiampkouskaya2021,cf05163,running,,Bayesian model
+wang2026,13b9b8a,running,,Bayesian model
+yin2024,5d447c0,runs,13,
+zeelenberg1996,c627b9e,runs,18,
