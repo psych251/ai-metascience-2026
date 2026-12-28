@@ -94,6 +94,48 @@ bind_rows(boot_prop(scores$phase1 >= .75) |> mutate(Phase = "Phase 1", `Mean sco
   knitr::kable(caption = "Projects judged a successful replication (mean staff rating of .75 or more). Registered as an estimate, with no test.")
 ```
 
+```{r}
+#| label: fig-scores
+#| eval: !expr have_ratings
+#| fig-cap: "Mean staff rating of each project in each phase. Dashed line: the success threshold of .75."
+#| fig-width: 8.5
+#| fig-height: 6.5
+scores |> left_join(labels, by = "project") |> mutate(study = fct_reorder(study, phase1 + phase2 / 100)) |>
+  pivot_longer(c(phase1, phase2), names_to = "Phase", values_to = "score") |>
+  mutate(Phase = recode(Phase, phase1 = "Phase 1", phase2 = "Phase 2")) |>
+  ggplot(aes(score, study)) + geom_vline(xintercept = .75, colour = "grey55", linetype = "dashed") +
+  geom_line(aes(group = study), colour = "grey75", linewidth = .8) +
+  geom_point(aes(colour = Phase, shape = Phase), size = 3) +
+  scale_colour_manual(values = phase_colors) + scale_shape_manual(values = c(16, 17)) + scale_x_continuous(limits = c(0, 1)) +
+  labs(x = "Mean staff rating", y = NULL, colour = NULL, shape = NULL)
+```
+
+```{r}
+#| label: rq1-cross
+#| eval: !expr have_ratings
+both <- drop_na(scores)
+table(`Phase 1` = if_else(both$phase1 >= .75, "Success", "Failure"), `Phase 2` = if_else(both$phase2 >= .75, "Success", "Failure")) |>
+  as.data.frame() |> pivot_wider(names_from = `Phase.2`, values_from = Freq, names_prefix = "Phase 2: ") |> rename(`Phase 1` = `Phase.1`) |>
+  knitr::kable(caption = "Phase 1 by Phase 2 success, number of projects.")
+
+wide <- ratings |> pivot_wider(names_from = rater, values_from = score)
+rater_cor <- cor(select(wide, -project, -phase), use = "pairwise.complete.obs", method = "spearman")
+spread <- ratings |> group_by(project, phase) |> summarise(range = diff(range(score, na.rm = TRUE)), .groups = "drop")
+failed <- filter(both, phase1 < .75)
+```
+
+```{r}
+#| label: rq1-text
+#| echo: false
+#| eval: !expr have_ratings
+#| results: asis
+lt <- rater_cor[lower.tri(rater_cor)]
+cat(sprintf("**Rater agreement.** Spearman correlations between pairs of raters ran from %.2f to %.2f (mean %.2f). Ratings of the same project and phase spanned more than .25 in %d of %d cases.\n\n",
+            min(lt), max(lt), mean(lt), sum(spread$range > .25), nrow(spread)))
+cat(sprintf("**Next to Boyce et al. (2024), descriptive only.** Of the %d projects that failed in Phase 1, %d (%s) succeeded in Phase 2. In 2024, 5 of 17 rescues (29%%) did. The two studies differ in who ran the second attempt, when, and with what budget and tools, so this is not a formal comparison.\n",
+            nrow(failed), sum(failed$phase2 >= .75), pct(mean(failed$phase2 >= .75))))
+```
+
 # RQ2: effect size
 
 Each replication effect is divided by the original effect: 1 means the original size was recovered,
